@@ -4,7 +4,7 @@ Description=Check for container image updates daily at 05:00
 [Timer]
 OnCalendar=*-*-* 05:00:00 Asia/Shanghai
 Persistent=true
-Unit=podman-auto-update.service
+Unit=image-update.service
 
 [Install]
 WantedBy=timers.target

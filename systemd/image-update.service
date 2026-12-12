@@ -1,0 +1,9 @@
+[Unit]
+Description=Update container images and purge the Cloudflare cache
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/scripts/quadlet_update.sh
+ExecStartPost=/usr/bin/podman image prune -f
