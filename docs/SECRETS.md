@@ -24,7 +24,7 @@ mode 600.
 | `traefik-users` | none | Basic auth users for the `qbt504` route |
 | `qbittorrent-webui.env` | none | Local record of the dedicated qBittorrent WebUI credentials |
 | `filebrowser.env` | none | FileBrowser JWT signing secret and admin password |
-| `frps.toml` | none | frp server config: the client port and the allowed tunnel ports |
+| `frps.toml` | none | frp server config: the client port, the allowed tunnel ports, and the relay login token |
 | `traefik-frp.yaml` | none | Traefik routes for the tunneled downloader services |
 
 1. Run `cp <example> ~/.config/container_stacks/secrets/<file>`.
@@ -60,9 +60,15 @@ allowPorts = [
   { single = <qbt-port> },
   { single = <files-port> },
 ]
+
+auth.method = "token"
+auth.token = <relay-token>
 ```
 
-Add one `single` entry for each forwarded port.
+Add one `single` entry for each forwarded port. Generate the token with
+`openssl rand -hex 32`. Every `frpc` client must set the same `auth.token`, or
+the relay rejects it with `token in login doesn't match token from
+configuration`.
 
 Publish the client and SSH ports through a Quadlet drop-in.
 
